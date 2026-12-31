@@ -14,21 +14,6 @@ We train, evaluate, and select checkpoints separately for each dataset using fix
 **WHU-OPT-SAR** is split by scene. The training set contains 80 scenes and the test set contains 20 other scenes, with no overlap. We use the test set for checkpoint selection because we do not set aside a separate validation set. Scores on this split therefore do not provide an independent estimate of test performance.
 
 **DDHR-SK** uses the full validation set for checkpoint selection. We divide it into 929 high-similarity samples and the remaining 2,157 samples for subgroup analysis only. We evaluate both groups with the same checkpoint selected on the full validation set.
-
-<details>
-<summary>Split files and label encoding</summary>
-
-
-| Dataset     | Training list                               | Evaluation list                            |
-| ----------- | ------------------------------------------- | ------------------------------------------ |
-| WHU-OPT-SAR | `whuoptsar_train_(512, 512)_(512, 512).txt` | `whuoptsar_test_(512, 512)_(512, 512).txt` |
-| DDHR-SK     | `trainM_list.txt`                           | `valM_list.txt`                            |
-
-- **WHU-OPT-SAR** maps the original label `0` to the ignore index `255` and labels `1–7` to `0–6`. The classes, in order, are farmland, urban areas, villages, water bodies, forest, roads, and other land cover.
-- **DDHR-SK** retains the original labels `0–4` for buildings, roads, green space, water bodies, and farmland, respectively. Label `0` is a valid class (buildings). The ignore index is `255`.
-
-</details>
-
 ## Experimental environment
 
 | Component                        | Hardware or version               |
